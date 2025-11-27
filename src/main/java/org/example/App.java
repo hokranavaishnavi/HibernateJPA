@@ -5,6 +5,7 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import org.example.dao.Empdaoimpl;
+import org.example.exception.EmployeeNotFoundException;
 
 import java.util.Scanner;
 
@@ -29,6 +30,7 @@ public class App {
             System.out.println("4--> Update Employee");
             System.out.println("5--> for cache1");
             System.out.println("6--> for cache2");
+            System.out.println("7--> view all employees");
             System.out.println("\nChoose operation : ");
 
 
@@ -106,6 +108,13 @@ public class App {
                     id = sc.nextInt();
                     crud.cacheTwo(id);
                     break;
+
+                case 7:
+                    try {
+                        crud.viewAllEmployees();
+                    } catch (EmployeeNotFoundException e) {
+                        System.out.println(e.getMessage());
+                    }
 
                 default:
                     System.out.println("exit ");
